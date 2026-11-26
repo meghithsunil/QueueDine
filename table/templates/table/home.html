@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueDine | Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #203047;
+        }
+
+        nav {
+            background: #172b43;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            margin: 0;
+            color: #d8b66a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #a77c32;
+        }
+
+        .hero p {
+            color: #5b6879;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .button {
+            display: inline-block;
+            margin: 15px 5px;
+            padding: 13px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #172b43;
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid #172b43;
+            color: #172b43;
+        }
+
+        .features {
+            background: white;
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        .feature-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #faf8f3;
+            border: 1px solid #e5dfd2;
+            border-radius: 8px;
+            padding: 22px;
+            max-width: 250px;
+            flex: 1;
+        }
+
+        .card h3 {
+            color: #a77c32;
+        }
+
+        footer {
+            background: #172b43;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>QueueDine.</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="/staff-login/">Staff Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to <span>QueueDine</span></h1>
+
+        <p>
+            Smart Restaurant Queue and Table Management System.<br>
+            Manage waiting customers and allocate tables efficiently.
+        </p>
+
+        <a href="/staff-login/" class="button primary">
+            Staff Login
+        </a>
+
+        <a href="#features" class="button secondary">
+            Explore Features
+        </a>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Our Features</h2>
+        <p>Simple tools for better restaurant management.</p>
+
+        <div class="feature-list">
+
+            <div class="card">
+                <h3>Queue Management</h3>
+                <p>Register customers and manage the waiting list.</p>
+            </div>
+
+            <div class="card">
+                <h3>Automatic Allocation</h3>
+                <p>Assign suitable tables based on group size and capacity.</p>
+            </div>
+
+            <div class="card">
+                <h3>Table Management</h3>
+                <p>Monitor available and occupied restaurant tables.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>QueueDine &copy; 2026 | Smart Restaurant Management</p>
+    </footer>
+
+</body>
+</html>

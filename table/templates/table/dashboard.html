@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueDine | Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #203047;
+        }
+
+        nav {
+            background: #172b43;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav h2 {
+            margin: 0;
+            color: #d8b66a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logout-button {
+            background: #d8b66a;
+            color: #172b43;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-button:hover {
+            background: #edcf87;
+        }
+
+        main {
+            padding: 35px 8%;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .top-section h1 {
+            margin-bottom: 8px;
+        }
+
+        .top-section p {
+            color: #5b6879;
+        }
+
+        .add-button {
+            display: inline-block;
+            background: #172b43;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .add-button:hover {
+            background: #29425f;
+        }
+
+        .summary {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            border: 1px solid #e5dfd2;
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .card p {
+            color: #5b6879;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #a77c32;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5dfd2;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f5f2eb;
+            white-space: nowrap;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #52647a;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .assigned-table {
+            font-weight: bold;
+            color: #a77c32;
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        .action-button {
+            background: #172b43;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .action-button:hover {
+            background: #29425f;
+        }
+
+        .cancel-button {
+            background: #a63d40;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .cancel-button:hover {
+            background: #842d30;
+        }
+
+        .empty-message {
+            color: #5b6879;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #5b6879;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 25px 5%;
+            }
+
+            .summary {
+                flex-direction: column;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            .nav-actions {
+                gap: 12px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>QueueDine.</h2>
+
+        <div class="nav-actions">
+            <a href="/admin/">Admin Panel</a>
+
+            <form method="POST" action="{% url 'staff_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Dashboard heading -->
+        <div class="top-section">
+            <div>
+                <h1>Staff Dashboard</h1>
+                <p>Welcome to your restaurant management dashboard.</p>
+            </div>
+
+            <a href="{% url 'add_customer' %}" class="add-button">
+                + Add Customer
+            </a>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="summary">
+
+            <div class="card">
+                <p>Waiting Customers</p>
+                <div class="number">{{ waiting_count }}</div>
+            </div>
+
+            <div class="card">
+                <p>Available Tables</p>
+                <div class="number">{{ available_count }}</div>
+            </div>
+
+        </div>
+
+        <!-- Customer queue -->
+        <div class="section">
+            <h2>Customer Queue</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Queue No.</th>
+                        <th>Customer</th>
+                        <th>People</th>
+                        <th>Assigned Table</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for entry in queue_entries %}
+                    <tr>
+                        <td>{{ entry.queue_number }}</td>
+
+                        <td>{{ entry.customer_name }}</td>
+
+                        <td>{{ entry.party_size }}</td>
+
+                        <!-- Assigned table -->
+                        <td class="assigned-table">
+                            {% if entry.assigned_table %}
+                                Table {{ entry.assigned_table.table_number }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </td>
+
+                        <!-- Customer status -->
+                        <td class="status">
+                            {% if entry.status == 'called' %}
+                                Ready for Seating
+                            {% elif entry.status == 'seated' %}
+                                Seated
+                            {% elif entry.status == 'waiting' %}
+                                Waiting
+                            {% else %}
+                                {{ entry.status }}
+                            {% endif %}
+                        </td>
+
+                        <!-- Customer actions -->
+                        <td>
+                            <div class="action-buttons">
+
+                                {% if entry.status == 'called' %}
+
+                                    <!-- Confirm seating -->
+                                    <form method="POST"
+                                          action="{% url 'confirm_seating' entry.id %}"
+                                          class="action-form">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="action-button">
+                                            Confirm Seating
+                                        </button>
+                                    </form>
+
+                                    <!-- Cancel before seating -->
+                                    <form method="POST"
+                                          action="{% url 'cancel_customer' entry.id %}"
+                                          class="action-form"
+                                          onsubmit="return confirm('Cancel this customer and release their reserved table?');">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="cancel-button">
+                                            Cancel Customer
+                                        </button>
+                                    </form>
+
+                                {% elif entry.status == 'waiting' %}
+
+                                    <!-- Cancel waiting customer -->
+                                    <form method="POST"
+                                          action="{% url 'cancel_customer' entry.id %}"
+                                          class="action-form"
+                                          onsubmit="return confirm('Remove this customer from the waiting queue?');">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="cancel-button">
+                                            Cancel Customer
+                                        </button>
+                                    </form>
+
+                                {% elif entry.status == 'seated' %}
+
+                                    <!-- Complete dining -->
+                                    <form method="POST"
+                                          action="{% url 'complete_dining' entry.id %}"
+                                          class="action-form">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="action-button">
+                                            Complete Dining
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No active queue entries.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Restaurant tables -->
+        <div class="section">
+            <h2>Restaurant Tables</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Table No.</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for table in tables %}
+                    <tr>
+                        <td>Table {{ table.table_number }}</td>
+                        <td>{{ table.capacity }} people</td>
+                        <td class="status">{{ table.status }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="empty-message">
+                            No tables have been added.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+        QueueDine &copy; 2026 | Smart Restaurant Queue Management
+    </footer>
+
+</body>
+</html>
